@@ -17,7 +17,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # 2. Train custom NumPy MLP pipeline
 # 784 inputs -> 170 hidden units -> 10 output classes (digits 0-9)
-model = mlp.train_on_any_dataset(
+model, training_time = mlp.train_on_any_dataset(
     X_raw=X_train, 
     Y_raw=y_train, 
     hidden_dim=170, 
@@ -39,3 +39,4 @@ print(f"\nTest Set Accuracy: {accuracy:.2f}%")
 print("\n--- Visualization ---")
 for i in range(9):
     print(f"Sample #{i+1} | True Digit: {y_test[i]} | Model Predicted: {predictions[i]}")
+print(f"Training time: {training_time:.2f} seconds")

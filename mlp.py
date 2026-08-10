@@ -1,4 +1,5 @@
 import os
+import time
 import numpy as np
 
 class TwoLayerMLP:
@@ -76,6 +77,8 @@ class TwoLayerMLP:
 
     def train(self, X:np.ndarray, y:np.ndarray, epochs: int = 1000, learning_rate: float = 0.01):
 
+        start_time = time.perf_counter()
+
         for epoch in range(epochs):
             y_pred = self.forward(X)
             loss = self.loss(y, y_pred)
@@ -84,6 +87,9 @@ class TwoLayerMLP:
 
             if epoch % 100 == 0:
                 print(f"Epoch {epoch}/{epochs} - Loss = {loss:.4f}")
+
+        end_time = time.perf_counter()
+        return end_time - start_time
 
     def predict(self, X:np.ndarray) -> np.ndarray:
         prob = self.forward(X)
@@ -156,7 +162,7 @@ def train_on_any_dataset(X_raw, Y_raw, hidden_dim=64, epochs=1000, lr=0.01, chec
     model.load_weights(checkpoint_name)
 
     print(f"Training started")
-    model.train(X, y, epochs, lr)
+    training_time = model.train(X, y, epochs, lr)
 
     model.save_weights(checkpoint_name)
-    return model
+    return model, training_time

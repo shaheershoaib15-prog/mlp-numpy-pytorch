@@ -1,4 +1,5 @@
 import os
+import time
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -47,6 +48,8 @@ else:
 
 epochs = 2800
 
+start_time = time.perf_counter()
+
 for epoch in range(epochs):                                  # training loop
     optimizer.zero_grad()
 
@@ -61,6 +64,7 @@ for epoch in range(epochs):                                  # training loop
     if epoch % 100 == 0:
         print(f"Epoch {epoch}/{epochs} - Loss = {loss:.4f}")
 
+end_time = time.perf_counter()
 
 torch.save(model.state_dict(), checkpoint_path)     # trained weights saving
 print(f"Saved trained weights to {checkpoint_path}")
@@ -76,3 +80,4 @@ with torch.no_grad():                               # testing trained weights
     print("\n--- Visualization ---")
     for i in range(9):
         print(f"Sample #{i+1} | True Digit: {y_test[i]} | Model Predicted: {predictions[i]}")
+    print(f"Training time: {end_time - start_time:.2f} seconds")
