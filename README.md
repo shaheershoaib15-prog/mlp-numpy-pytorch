@@ -4,9 +4,9 @@ Same 2-layer architecture, same hyperparameters, same dataset — only the imple
 
 | Metric | NumPy (manual) | PyTorch (autograd) |
 |---|---|---|
-| Test accuracy | ~88% | ~88% |
+| Test accuracy | ~89% | ~88% |
 | Epochs | 2800 | 2800 |
-| Training time | — | 137.82 secs |
+| Training time | 272.20 secs | 137.82 secs |
 | Lines of code (model + training) | 150+ | ~80 |
 | Backpropagation | Manual chain rule | `autograd` |
 
