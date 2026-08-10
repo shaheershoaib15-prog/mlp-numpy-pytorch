@@ -16,7 +16,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # 2. Train custom NumPy MLP pipeline
-# 784 inputs -> 64 hidden units -> 10 output classes (digits 0-9)
+# 784 inputs -> 170 hidden units -> 10 output classes (digits 0-9)
 model = mlp.train_on_any_dataset(
     X_raw=X_train, 
     Y_raw=y_train, 
